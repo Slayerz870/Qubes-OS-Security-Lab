@@ -123,26 +123,19 @@ It does not eliminate risks associated with compromised trusted qubes, malicious
 ## 6. Isolated File Sanitization Workflow
 
 A practical workflow explored in this lab uses an offline qube for image metadata sanitization.
+## Offline Image Sanitization Workflow
 
-```text
-       Personal Qube
-             |
-             | Controlled File Transfer
-             v
-     Offline media-cleaner
-             |
-        MAT2 / ExifTool
-             |
-      Metadata Inspection
-             |
-             v
-      Disposable Environment
-             |
-        Whonix / Tor
-             |
-             v
-       External Upload
+```mermaid
+flowchart TD
+    Personal["Personal qube"] -->|"Copy test JPEG"| Cleaner["Offline Debian AppVM"]
+    Cleaner -->|"Transfer verified copy"| Disposable["Whonix DisposableVM"]
+    Disposable -->|"Network traffic"| Gateway["Whonix Gateway"]
+    Gateway --> Tor["Tor network"]
 ```
+
+The offline Debian AppVM uses MAT2 to sanitize the JPEG and ExifTool
+to inspect the output before transfer. The cryptographic vault stays
+isolated throughout the workflow.
 
 ### Workflow
 

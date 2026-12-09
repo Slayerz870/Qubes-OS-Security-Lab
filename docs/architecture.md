@@ -123,7 +123,7 @@ It does not eliminate risks associated with compromised trusted qubes, malicious
 ## 6. Isolated File Sanitization Workflow
 
 A practical workflow explored in this lab uses an offline qube for image metadata sanitization.
-## Offline Image Sanitization Workflow
+### Offline Image Sanitization Workflow
 
 ```mermaid
 flowchart TD

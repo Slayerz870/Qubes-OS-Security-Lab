@@ -10,6 +10,19 @@ This project documents isolated computing environments, Linux administration, cr
 
 The objective is to demonstrate practical security engineering skills through documented configurations, controlled workflows, and validation evidence.
 
+## Validated Workflow: Offline Image Metadata Sanitization
+
+I used a dedicated offline Debian AppVM to sanitize a JPEG with
+MAT2 0.13.5. I checked the resulting file with both MAT2 and ExifTool
+13.25 and confirmed that GPS data, camera identifiers, and original
+capture metadata were absent from the test output.
+
+I then transferred the sanitized copy to a separate Whonix DisposableVM
+for the network-facing stage. The cryptographic vault stayed isolated
+throughout the workflow.
+
+[Read the lab architecture](docs/architecture.md)
+
 ## Technical Environment
 
 | Component | Technology |
